@@ -1,0 +1,37 @@
+{
+  "name": "fatline",
+  "version": "0.1.0",
+  "description": "Ephemeral text transfer between devices.",
+  "type": "module",
+  "bin": {
+    "fatline": "./dist/src/cli/index.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/worker",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@number0/iroh": "^0.35.0",
+    "clipboardy": "^4.0.0",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.70",
+    "@cloudflare/workers-types": "^4.20260603.0",
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.2",
+    "wrangler": "^4.19.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

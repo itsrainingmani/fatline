@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fatline-rendezvous",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "MAX_TTL_SECONDS": "300",
+    "DEFAULT_TTL_SECONDS": "60",
+    "MAX_TICKET_BYTES": "8192"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CODES",
+        "class_name": "CodeObject"
+      },
+      {
+        "name": "RATE_LIMITS",
+        "class_name": "RateLimitObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CodeObject"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["RateLimitObject"]
+    }
+  ]
+}
