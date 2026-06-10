@@ -1,5 +1,5 @@
 {
-  "name": "fatline",
+  "name": "@itsrainingmani/fatline",
   "version": "0.1.0",
   "description": "Ephemeral text transfer between devices.",
   "type": "module",
