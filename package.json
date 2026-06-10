@@ -3,8 +3,24 @@
   "version": "0.1.0",
   "description": "Ephemeral text transfer between devices.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsrainingmani/fatline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itsrainingmani/fatline/issues"
+  },
+  "homepage": "https://github.com/itsrainingmani/fatline#readme",
+  "keywords": [
+    "cli",
+    "clipboard",
+    "iroh",
+    "p2p",
+    "text-transfer"
+  ],
   "bin": {
-    "fatline": "./dist/src/cli/index.js"
+    "fatline": "dist/src/cli/index.js"
   },
   "files": [
     "dist/src",
@@ -16,7 +32,13 @@
     "test": "vitest run",
     "dev:worker": "wrangler dev",
     "deploy:worker": "wrangler deploy",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
     "@number0/iroh": "^0.35.0",
@@ -24,12 +46,12 @@
     "commander": "^12.1.0"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.8.70",
-    "@cloudflare/workers-types": "^4.20260603.0",
-    "@types/node": "^22.15.30",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.2",
-    "wrangler": "^4.19.1"
+    "@cloudflare/vitest-pool-workers": "^0.8.71",
+    "@cloudflare/workers-types": "^4.20260610.1",
+    "@types/node": "^22.19.20",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.6",
+    "wrangler": "^4.99.0"
   },
   "engines": {
     "node": ">=20"

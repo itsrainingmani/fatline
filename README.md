@@ -3,8 +3,8 @@
 Ephemeral text transfer between devices.
 
 ```sh
-bunx fatline
-echo "hello" | bunx fatline send lime-river-42
+bunx @itsrainingmani/fatline
+echo "hello" | bunx @itsrainingmani/fatline send opal-cedar-k9q4x
 ```
 
 `fatline` uses short rendezvous codes for pairing and sends the payload over an
